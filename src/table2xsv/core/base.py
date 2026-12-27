@@ -114,7 +114,7 @@ class BaseCommand:
             formatter_class=CustomHelpFormatter,
             missing_args_message=getattr(self, "missing_args_message", None),
             called_from_command_line=getattr(self, "_called_from_command_line", None),
-            **kwargs
+            **kwargs,
         )
         parser.add_argument("--version", action="version", version=self.get_version())
         self.add_arguments(parser)
