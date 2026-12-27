@@ -1,13 +1,14 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "Table2XSV"
 dynamic = ["version"]
 authors = [{ name = "Amogh Madan", email = "amoghmadaan@gmail.com" }]
-license = { file = "LICENSE" }
-requires-python = ">=3.8,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.16"
 description = "Convert Tabular Data to XSV"
 readme = "README.md"
 classifiers = [
@@ -15,69 +16,71 @@ classifiers = [
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: System Administrators",
-    "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Utilities",
 ]
-dependencies = ["pandas"]
+dependencies = ["pandas>=3.0"]
 
 [project.scripts]
 Table2XSV = "table2xsv.bin:execute_from_command_line"
 
 [project.optional-dependencies]
-all = ["xlrd", "openpyxl", "odfpy", "pyxlsb", "mysqlclient", "neo4j"]
-development = ["tox"]
-excel = ["xlrd", "openpyxl", "odfpy", "pyxlsb"]
-mysql = ["mysqlclient"]
-neo4j = ["neo4j"]
+all = [
+    "xlrd>=2.0.2",
+    "openpyxl>=3.1.5",
+    "odfpy>=1.4.1",
+    "pyxlsb>=1.0.10",
+    "mysqlclient>=2.3.0",
+    "neo4j>=6.0",
+]
+development = ["tox>=4.24"]
+excel = ["xlrd>=2.0.2", "openpyxl>=3.1.5", "odfpy>=1.4.1", "pyxlsb>=1.0.10"]
+mysql = ["mysqlclient>=2.3.0"]
+neo4j = ["neo4j>=6.0"]
 
 [project.urls]
 Documentation = "https://github.com/amoghmadan/Table2XSV"
 GitHub = "https://github.com/amoghmadan/Table2XSV"
-
 
 [tool.setuptools.dynamic]
 version = { attr = "table2xsv.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
-exclude = ["main.py"]
-
 
 [tool.isort]
 profile = "black"
-
-[tool.black]
-multi_line_output = 3
-include_trailing_comma = true
-force_grid_wrap = 0
-use_parentheses = true
-ensure_newline_before_comments = true
 line_length = 88
 
+[tool.black]
+line-length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+pythonpath = ["src", "tests"]
 
 [tool.bandit]
 exclude_dirs = [
-    "./.eggs",
-    "./.git",
-    "./.tox",
-    "./build",
-    "./coverage",
-    "./dist",
-    "./venv",
-    "./__pycache__",
+    ".eggs",
+    ".git",
+    ".tox",
+    "build",
+    "coverage",
+    "dist",
+    "venv",
+    "__pycache__",
     "*tests*",
 ]
-
 
 [tool.mypy]
 namespace_packages = true
