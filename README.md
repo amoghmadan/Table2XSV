@@ -1,7 +1,7 @@
 # Table2XSV
 Convert Tabular Data to XSV [CSV, TSV, PSV and Others]
 
-**Python 3.8 <= 3.X < 3.13**
+**Python 3.11 <= 3.X < 3.16**
 
 **Setup CSV and SQLite (Basic Installation)**
 ```bash
@@ -15,17 +15,24 @@ pip install table2xsv[all]  # Setup All
 
 ## Debian [Ubuntu, Mint and Others]
 ```bash
-sudo apt-get install python3.X-venv python3.X-dev libssl-dev libmysqlclient-dev build-essential
+sudo apt-get install python3.X-venv python3.X-dev libssl-dev default-libmysqlclient-dev pkg-config build-essential
 ```
 Note (Python): Replace X with Python Minor Version
 
 ## Redhat [CentOS, Rocky, Fedora and Others]
 ```bash
-sudo yum install python3.X python3.X-devel ssl-devel mysql-devel
+sudo yum install python3.X python3.X-devel ssl-devel mysql-devel pkgconf-pkg-config
 ```
 Note (Python): Replace X with Python Minor Version
 
 Note (Fedora): Replace yum with dnf
+
+## macOS
+When building `mysqlclient` from source (required for `table2xsv[all]` / `table2xsv[mysql]`):
+```bash
+brew install mysql-client pkg-config
+export PKG_CONFIG_PATH="$(brew --prefix mysql-client)/lib/pkgconfig:$PKG_CONFIG_PATH"
+```
 
 ## Windows
 Download, MS VS C++ Redistributable: [Microsoft Visual Studio C++ Redistributable]
@@ -36,7 +43,7 @@ Note (Python): Replace X with Python Minor Version
 
 ## Requirements [Build]
 ```bash
-pip install tox
+pip install -e .[development]
 ```
 
 ## Requirements [Development]
@@ -50,14 +57,14 @@ pip install -e .[development]
 tox -c . -e py3X-build
 ```
 
-Note: Replace X with Python Minor Version
+Note: Replace X with Python Minor Version (311, 312, 313, 314 or 315)
 
 ## Install [Wheel]
 ```bash
 cd dist
-pip install Table2XSV-{version}-py3X-none-any.whl[all]  # All Optionals Will Be Installed
+pip install Table2XSV-{version}-py3-none-any.whl[all]  # All Optionals Will Be Installed
 ```
-Note: Replace X with Python Minor Version
+Note: Replace {version} with the built version (wheel is universal for Python 3.11–3.15)
 
 # Generate [Executable]
 ```bash
@@ -65,7 +72,7 @@ tox -c . -e py3X-build-exe  # All Optionals Will Be Installed
 ```
 Caution: _Works a bit slower._ Remove the -F flag in tox.ini and use the build folder path to make it faster.
 
-Note (Python): Replace X with Python Minor Version
+Note (Python): Replace X with Python Minor Version (311, 312, 313, 314 or 315)
 
 ## Help
 ```bash
