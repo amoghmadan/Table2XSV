@@ -45,10 +45,10 @@ class Command(Table2XSVBaseCommand):
             options["password"] = getpass(prompt="Password: ", stream=None)
         uri = "bolt://%s:%d" % (options["host"], options["port"])
         auth = (options["user"], options["password"])
-        with GraphDatabase.bolt_driver(uri, auth=auth) as driver:
+        with GraphDatabase.driver(uri, auth=auth) as driver:
             with driver.session() as session:
                 try:
                     records = session.run(options["query"])
                 except Exception as e:
                     raise CommandError(*e.args) from e
-        return DataFrame([r.values() for r in records], columns=records.keys())
+                return DataFrame([r.values() for r in records], columns=records.keys())
