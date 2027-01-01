@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from table2xsv.core.base import BaseCommand
+from table2xsv.core.exceptions import CommandError
 from table2xsv.utils.getter import get_named_version
 
 
@@ -67,5 +68,8 @@ class Table2XSVBaseCommand(BaseCommand):
     def handle(self, *args, **options):
         """The actual logic of the command."""
 
+        separator = options["separator"]
+        if not isinstance(separator, str) or len(separator) != 1:
+            raise CommandError("--separator must be a single character")
         df = self.process_to_df(*args, **options)
         self.process_outfile(df, **options)
