@@ -1,7 +1,10 @@
 import os
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from table2xsv.bin import execute_from_command_line
+from table2xsv.core.exceptions import CommandError
 from table2xsv.core.helpers import call_command
 from table2xsv.utils.getter import get_name
 from paths import ASSETS_DIR
@@ -11,6 +14,15 @@ class TestSQLiteCommand(unittest.TestCase):
     """Test SQLite Command"""
 
     command = "sqlite"
+
+    def test_missing_input_is_not_created(self):
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "missing.sqlite3"
+            target = Path(folder) / "export.csv"
+            with self.assertRaisesRegex(CommandError, "missing.sqlite3"):
+                call_command("sqlite", str(source), "SELECT 1", outfile=str(target))
+            self.assertFalse(source.exists())
+            self.assertFalse(target.exists())
 
     def test_sqlite_command(self):
         """Test SQLite"""
